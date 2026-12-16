@@ -18,3 +18,7 @@ Open index.html in a modern browser or serve using `python -m http.server 8000`.
 
 ## Limitations
 Local-only data, no account synchronization, approximate reading time, timer notifications require an open page. AI-assisted portfolio demonstration; browser testing pending. Enable GitHub Pages from main / root to deploy.
+
+## Automated checks
+
+Run `node --test tests.mjs` with Node.js 20 or newer. The suite checks source structure, JavaScript syntax, and selected logic or mocked interactions. The assertions were verified against the committed source in a JavaScript harness; the Node CLI and real-browser checks have not been run here. These are not end-to-end tests.
