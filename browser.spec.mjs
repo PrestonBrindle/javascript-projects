@@ -5,8 +5,8 @@ test('tasks persist and text analysis updates',async ({page})=>{
  await page.getByLabel('New task').fill('Write documentation');
  await page.getByRole('button',{name:'Add task'}).click();
  await expect(page.locator('#task-summary')).toHaveText('1 open / 1 total');
- await page.reload(); await expect(page.getByLabel('Write documentation')).toBeVisible();
- await page.getByLabel('Write documentation').check();
+ await page.reload(); await expect(page.getByRole('checkbox',{name:'Write documentation',exact:true})).toBeVisible();
+ await page.getByRole('checkbox',{name:'Write documentation',exact:true}).check();
  await expect(page.locator('#task-summary')).toHaveText('0 open / 1 total');
  await page.getByRole('button',{name:'Clear completed'}).click();
  await expect(page.locator('#task-summary')).toHaveText('0 open / 0 total');
